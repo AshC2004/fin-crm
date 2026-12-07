@@ -1,0 +1,1 @@
+"""fin-crm: fintech-style CRM with a groundedness-gated agent layer."""

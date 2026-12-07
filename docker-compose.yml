@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: crm
+      POSTGRES_PASSWORD: crm
+      POSTGRES_DB: fin_crm
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crm"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    environment:
+      CRM_DATABASE_URL: postgresql+psycopg://crm:crm@postgres:5432/fin_crm
+      CRM_APP_DATABASE_URL: postgresql+psycopg://crm_app:crm_app@postgres:5432/fin_crm
+      CRM_JWT_SECRET: ${CRM_JWT_SECRET:?set a 32+ char secret}
+      CRM_LLM_API_KEY: ${CRM_LLM_API_KEY:-}
+      CRM_LLM_BASE_URL: ${CRM_LLM_BASE_URL:-https://api.groq.com/openai/v1}
+      CRM_LLM_MODEL: ${CRM_LLM_MODEL:-llama-3.3-70b-versatile}
+    ports: ["8000:8000"]
+    depends_on:
+      postgres:
+        condition: service_healthy

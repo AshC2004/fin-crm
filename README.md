@@ -1,0 +1,79 @@
+# fin-crm
+
+A fintech-style CRM where the database — not the application code — is the last line of defense for customer data, and the AI agent cannot ship a hallucination even if the model produces one.
+
+Two ideas, enforced in code:
+
+1. **Postgres Row-Level Security as the authorization backstop.** The API connects as a non-owner role (`crm_app`) with RLS *forced*. Every request transaction sets the caller's identity via `set_config('app.user_id', …, true)`; policies filter every row on it. A query bug can leak nothing: missing context means zero rows, and a forged `owner_id` is rejected by `WITH CHECK`. Admin visibility is a policy branch, not an `if` statement.
+2. **A groundedness gate in front of the agent.** Drafted outreach is scored against the exact customer context that was sent to the model (token overlap, deterministic, no LLM judge). Below threshold → the draft is **not served**, and the rejection is written to `audit_log` alongside served drafts. Every agent action is attributable.
+
+## Architecture
+
+```
+client → FastAPI (JWT identity)
+           ├─ auth bootstrap (owner DSN, signup/login only)
+           ├─ CRM routes ──────────► Postgres [crm_app, RLS FORCED]
+           └─ agent route ──► LLM ──► groundedness gate ──► serve | reject
+                                        └── audit_log (either way)
+```
+
+- **Two DSNs, two roles.** `CRM_DATABASE_URL` (owner) runs migrations and signup. `CRM_APP_DATABASE_URL` (non-owner) serves every authenticated request. The owner role never sees user traffic.
+- **Fail closed.** No identity context → policies match nothing → empty result, not an error that leaks existence.
+- **Strict boundary.** Pydantic schemas reject unknown fields (`extra="forbid"`); signup cannot self-assign a role; passwords are bcrypt; tokens are HS256 JWTs with expiry.
+- **Honest agent.** No API key configured → `503`, never a fabricated draft. Upstream failure → `502`, never a silent fallback.
+
+## Quick start
+
+```bash
+cp .env.example .env         # set CRM_JWT_SECRET (32+ chars)
+docker compose up --build    # postgres + migrations + API on :8000
+```
+
+```bash
+# sign up (always role=agent; admin is provisioned by an operator)
+curl -s localhost:8000/auth/signup -H 'content-type: application/json' \
+  -d '{"email":"agent@example.com","password":"correct-horse-9"}'
+
+TOKEN=...  # access_token from the response
+curl -s localhost:8000/customers -H "authorization: Bearer $TOKEN" \
+  -H 'content-type: application/json' \
+  -d '{"name":"Priya Sharma","email":"priya@example.com","attributes":{"sip_amount":15000}}'
+
+# agent draft (requires CRM_LLM_API_KEY; Groq/OpenAI-compatible)
+curl -s "localhost:8000/agent/customers/<id>/draft" -H "authorization: Bearer $TOKEN" \
+  -H 'content-type: application/json' \
+  -d '{"instruction":"Follow up on the SIP top-up discussed last call."}'
+```
+
+## API
+
+| Route | Purpose |
+|---|---|
+| `POST /auth/signup` · `POST /auth/login` | JWT issuance; signup is agent-role only |
+| `GET/POST /customers` · `GET/PATCH /customers/{id}` | Own customers (admins: all), RLS-scoped |
+| `GET/POST /customers/{id}/interactions` | Notes/calls/emails/meetings, RLS via customer |
+| `POST /agent/customers/{id}/draft` | Groundedness-gated outreach draft + audit row |
+
+## Tests — 25 total, no LLM key needed
+
+```bash
+uv sync --group dev
+uv run pytest tests/test_units.py -q            # 15 offline: gate, auth, schema boundary
+# real Postgres (CI: postgres:16 service; local: any instance):
+export CRM_TEST_DATABASE_URL=postgresql://crm:crm@localhost:5432/fin_crm
+export CRM_TEST_APP_DATABASE_URL=postgresql://crm_app:crm_app@localhost:5432/fin_crm
+uv run pytest tests/test_rls_integration.py -q  # 6 SQL-level: isolation, fail-closed, forged owner
+uv run pytest tests/test_api_integration.py -q  # 4 end-to-end: JWT→RLS→gate→audit (LLM stubbed)
+```
+
+What the suites prove: cross-agent isolation at SQL and HTTP level, missing-context fail-closed, forged-owner write rejection, admin visibility, signup role-escalation rejection (422), attributes payload bounds, hallucinated draft refused with an `agent.draft.rejected` audit row, grounded draft served with an `agent.draft` audit row.
+
+## Design notes
+
+- **Why token-overlap groundedness?** It is deterministic, offline-testable, and cheap enough to run on every serve. It catches the failure that matters most in fintech outreach — invented numbers, products, and commitments — without adding a second model to trust. It is a floor, not a proof; the audit log makes every served draft reviewable.
+- **Why RLS instead of `WHERE owner_id = …`?** Application filters protect the queries you remembered to write. Policies protect the ones you didn't. The non-owner role means no code path can bypass them.
+- **Migrations** are plain SQL applied by `fin_crm.migrate` with a `schema_migrations` ledger — no ORM autogenerate drift.
+
+## License
+
+MIT

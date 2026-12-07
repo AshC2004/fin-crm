@@ -1,0 +1,31 @@
+"""Application settings — env-driven, fail fast on unsafe production config."""
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="CRM_", env_file=".env", extra="ignore")
+
+    # Owner DSN: migrations + auth bootstrap only
+    database_url: str = "postgresql+psycopg://crm:crm@localhost:5432/fin_crm"
+    # Request DSN: non-owner role, RLS enforced (never bypass)
+    app_database_url: str = "postgresql+psycopg://crm_app:crm_app@localhost:5432/fin_crm"
+    jwt_secret: str = "dev-secret-change-me-dev-secret-change-me-32"
+    jwt_ttl_minutes: int = 60
+    bcrypt_rounds: int = 12
+    # Agent LLM (OpenAI-compatible endpoint; Groq works out of the box)
+    llm_base_url: str = "https://api.groq.com/openai/v1"
+    llm_api_key: str = ""
+    llm_model: str = "llama-3.3-70b-versatile"
+    llm_timeout_seconds: float = 20.0
+    # Groundedness gate: agent drafts below this score are rejected, not served
+    groundedness_threshold: float = 0.35
+
+
+@lru_cache
+def get_settings() -> Settings:
+    s = Settings()
+    if len(s.jwt_secret) < 32:
+        raise ValueError("CRM_JWT_SECRET must be at least 32 characters")
+    return s
