@@ -17,9 +17,10 @@ client → FastAPI (JWT identity)
                                         └── audit_log (either way)
 ```
 
-- **Two DSNs, two roles.** `CRM_DATABASE_URL` (owner) runs migrations and signup. `CRM_APP_DATABASE_URL` (non-owner) serves every authenticated request. The owner role never sees user traffic.
+- **Two DSNs, two roles.** `CRM_DATABASE_URL` (owner) runs migrations, signup, and per-request identity checks. `CRM_APP_DATABASE_URL` (non-owner) serves every data query. The owner role never touches customer data.
+- **DB owns the role.** Tokens carry identity only; existence and role are read from `users` on every request, so demotion/deletion takes effect immediately — not at token expiry. `CRM_JWT_SECRET` is required (no default) and must be 32+ chars; the app refuses to boot without it.
 - **Fail closed.** No identity context → policies match nothing → empty result, not an error that leaks existence.
-- **Strict boundary.** Pydantic schemas reject unknown fields (`extra="forbid"`); signup cannot self-assign a role; passwords are bcrypt; tokens are HS256 JWTs with expiry.
+- **Strict boundary.** Pydantic schemas reject unknown fields (`extra="forbid"`); signup cannot self-assign a role; `attributes` is a bounded flat scalar map on **both** create and update; passwords are bcrypt; tokens are HS256 JWTs with expiry.
 - **Honest agent.** No API key configured → `503`, never a fabricated draft. Upstream failure → `502`, never a silent fallback.
 
 ## Quick start
@@ -54,7 +55,7 @@ curl -s "localhost:8000/agent/customers/<id>/draft" -H "authorization: Bearer $T
 | `GET/POST /customers/{id}/interactions` | Notes/calls/emails/meetings, RLS via customer |
 | `POST /agent/customers/{id}/draft` | Groundedness-gated outreach draft + audit row |
 
-## Tests — 25 total, no LLM key needed
+## Tests — 27 total, no LLM key needed
 
 ```bash
 uv sync --group dev
@@ -63,10 +64,10 @@ uv run pytest tests/test_units.py -q            # 15 offline: gate, auth, schema
 export CRM_TEST_DATABASE_URL=postgresql://crm:crm@localhost:5432/fin_crm
 export CRM_TEST_APP_DATABASE_URL=postgresql://crm_app:crm_app@localhost:5432/fin_crm
 uv run pytest tests/test_rls_integration.py -q  # 6 SQL-level: isolation, fail-closed, forged owner
-uv run pytest tests/test_api_integration.py -q  # 4 end-to-end: JWT→RLS→gate→audit (LLM stubbed)
+uv run pytest tests/test_api_integration.py -q  # 6 end-to-end: JWT→RLS→gate→audit (LLM stubbed)
 ```
 
-What the suites prove: cross-agent isolation at SQL and HTTP level, missing-context fail-closed, forged-owner write rejection, admin visibility, signup role-escalation rejection (422), attributes payload bounds, hallucinated draft refused with an `agent.draft.rejected` audit row, grounded draft served with an `agent.draft` audit row.
+What the suites prove: cross-agent isolation at SQL and HTTP level, missing-context fail-closed, forged-owner write rejection, admin visibility, signup role-escalation rejection (422), immediate rejection of deleted-user tokens and demoted roles, attributes payload bounds on POST and PATCH, hallucinated draft refused with an `agent.draft.rejected` audit row, grounded draft served with an `agent.draft` audit row.
 
 ## Design notes
 

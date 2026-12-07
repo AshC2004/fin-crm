@@ -25,6 +25,7 @@ def client(monkeypatch):
 
     monkeypatch.setenv("CRM_DATABASE_URL", OWNER_URL)
     monkeypatch.setenv("CRM_APP_DATABASE_URL", APP_URL)
+    monkeypatch.setenv("CRM_JWT_SECRET", "e2e-test-secret-e2e-test-secret-0123456789")
     get_settings.cache_clear()
     reset_engine()
     run_migrations()
@@ -55,14 +56,40 @@ class TestApiE2E:
             json={"email": f"{uuid.uuid4()}@example.com", "password": "correct-horse-9", "role": "admin"},
         )
         assert resp.status_code == 422  # unknown field: role not settable by caller
-        # even smuggled past, tokens are agent-role
-        token = signup(client)
         import jwt as pyjwt
 
         from fin_crm.config import get_settings
 
-        claims = pyjwt.decode(token, get_settings().jwt_secret, algorithms=["HS256"])
-        assert claims["role"] == "agent"
+        claims = pyjwt.decode(signup(client), get_settings().jwt_secret, algorithms=["HS256"])
+        assert "role" not in claims  # tokens carry identity only; DB owns the role
+
+    def test_deleted_user_token_rejected_immediately(self, client):
+        import jwt as pyjwt
+        import psycopg
+
+        token = signup(client)
+        assert client.get("/customers", headers=hdr(token)).status_code == 200
+        uid = pyjwt.decode(token, options={"verify_signature": False})["sub"]
+        with psycopg.connect(OWNER_URL, autocommit=True) as conn:
+            conn.execute("DELETE FROM users WHERE id = %s", (uid,))
+        assert client.get("/customers", headers=hdr(token)).status_code == 401
+
+    def test_role_demotion_immediate(self, client):
+        import jwt as pyjwt
+        import psycopg
+
+        # Provision an admin (operator path), then demote in DB: old token must lose admin view.
+        token = signup(client)
+        uid = pyjwt.decode(token, options={"verify_signature": False})["sub"]
+        other = signup(client)
+        other_cid = client.post("/customers", headers=hdr(other),
+                                json={"name": "Other Client", "email": "o@example.com"}).json()["id"]
+        with psycopg.connect(OWNER_URL, autocommit=True) as conn:
+            conn.execute("UPDATE users SET role = 'admin' WHERE id = %s", (uid,))
+        assert client.get(f"/customers/{other_cid}", headers=hdr(token)).status_code == 200
+        with psycopg.connect(OWNER_URL, autocommit=True) as conn:
+            conn.execute("UPDATE users SET role = 'agent' WHERE id = %s", (uid,))
+        assert client.get(f"/customers/{other_cid}", headers=hdr(token)).status_code == 404
 
     def test_crud_and_cross_tenant_isolation(self, client):
         alice, bob = signup(client), signup(client)
@@ -94,6 +121,13 @@ class TestApiE2E:
         nested = client.post("/customers", headers=hdr(token),
                              json={"name": "X", "email": "x@y.com", "attributes": {"a": {"deep": 1}}})
         assert nested.status_code == 422
+        # PATCH path bounded identically to POST
+        cid = client.post("/customers", headers=hdr(token),
+                          json={"name": "X", "email": "x@y.com"}).json()["id"]
+        assert client.patch(f"/customers/{cid}", headers=hdr(token),
+                            json={"attributes": big}).status_code == 422
+        assert client.patch(f"/customers/{cid}", headers=hdr(token),
+                            json={"attributes": {"a": {"deep": 1}}}).status_code == 422
 
     def test_agent_gate_rejects_hallucination_and_audits(self, client, monkeypatch):
         import psycopg

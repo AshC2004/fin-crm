@@ -12,6 +12,18 @@ from fin_crm.config import get_settings
 from fin_crm.groundedness import content_tokens, groundedness
 from fin_crm.schemas import CustomerCreate, DraftRequest, SignupRequest
 
+
+@pytest.fixture(scope="module", autouse=True)
+def _secret_env():
+    from _pytest.monkeypatch import MonkeyPatch
+
+    mp = MonkeyPatch()
+    mp.setenv("CRM_JWT_SECRET", "unit-test-secret-unit-test-secret-0123456789")
+    get_settings.cache_clear()
+    yield
+    mp.undo()
+    get_settings.cache_clear()
+
 CONTEXT = (
     "Customer: Priya Sharma\nEmail: priya@example.com\nStatus: active\n"
     "Attributes: {'portfolio': 'mutual funds', 'sip_amount': 15000}\n"
@@ -52,10 +64,11 @@ class TestAuthPrimitives:
         with pytest.raises(ValueError):
             auth.hash_password("short")
 
-    def test_token_roundtrip(self):
+    def test_token_roundtrip_identity_only(self):
         uid = uuid.uuid4()
-        claims = jwt.decode(auth.create_token(uid, "agent"), get_settings().jwt_secret, algorithms=["HS256"])
-        assert claims["sub"] == str(uid) and claims["role"] == "agent"
+        claims = jwt.decode(auth.create_token(uid), get_settings().jwt_secret, algorithms=["HS256"])
+        assert claims["sub"] == str(uid)
+        assert "role" not in claims  # role comes from the DB, never the token
 
     def test_garbage_token_401(self):
         from starlette.requests import Request

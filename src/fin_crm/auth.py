@@ -24,11 +24,13 @@ def verify_password(password: str, password_hash: str) -> bool:
         return False
 
 
-def create_token(user_id: uuid.UUID, role: str) -> str:
+def create_token(user_id: uuid.UUID) -> str:
+    """Token proves identity only; role is resolved from the DB per request,
+    so demotion/deletion takes effect immediately, not at token expiry."""
     s = get_settings()
     now = datetime.now(UTC)
     return jwt.encode(
-        {"sub": str(user_id), "role": role, "iat": now, "exp": now + timedelta(minutes=s.jwt_ttl_minutes)},
+        {"sub": str(user_id), "iat": now, "exp": now + timedelta(minutes=s.jwt_ttl_minutes)},
         s.jwt_secret,
         algorithm=_ALGO,
     )
@@ -46,9 +48,21 @@ def current_identity(request: Request) -> Identity:
         raise HTTPException(401, "missing bearer token")
     try:
         claims = jwt.decode(header[7:], get_settings().jwt_secret, algorithms=[_ALGO])
-        return Identity(uuid.UUID(claims["sub"]), claims["role"])
+        user_id = uuid.UUID(claims["sub"])
     except (jwt.PyJWTError, KeyError, ValueError):
         raise HTTPException(401, "invalid token")
+    # DB is the authority for existence + role. Owner engine: the app role's
+    # users RLS needs the identity we are still resolving (chicken-and-egg).
+    from sqlalchemy.orm import Session
+
+    from .db import get_engine
+    from .models import User
+
+    with Session(get_engine()) as session:
+        user = session.get(User, user_id)
+    if user is None or user.role not in ("agent", "admin"):
+        raise HTTPException(401, "invalid token")
+    return Identity(user_id, user.role)
 
 
 RequireIdentity = Depends(current_identity)

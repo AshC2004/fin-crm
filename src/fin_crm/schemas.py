@@ -1,8 +1,8 @@
 """Request/response schemas — typed boundary, unknown fields rejected."""
 import uuid
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field
 
 
 class Strict(BaseModel):
@@ -24,31 +24,34 @@ class TokenResponse(BaseModel):
     token_type: str = "bearer"
 
 
+def _bound_attributes(v: dict) -> dict:
+    if len(v) > 50:
+        raise ValueError("attributes: at most 50 keys")
+    for k, val in v.items():
+        if len(k) > 100:
+            raise ValueError("attributes: key too long")
+        if isinstance(val, str) and len(val) > 1000:
+            raise ValueError("attributes: value too long")
+    return v
+
+
+# Flat string->scalar map, bounded identically on create AND update paths.
+BoundedAttributes = Annotated[dict[str, str | int | float | bool], AfterValidator(_bound_attributes)]
+
+
 class CustomerCreate(Strict):
     name: str = Field(min_length=1, max_length=200)
     email: EmailStr
     phone: str = Field(default="", max_length=32)
     status: Literal["lead", "active", "dormant", "churned"] = "lead"
-    attributes: dict[str, str | int | float | bool] = Field(default_factory=dict)
-
-    @field_validator("attributes")
-    @classmethod
-    def _bound_attributes(cls, v: dict) -> dict:
-        if len(v) > 50:
-            raise ValueError("attributes: at most 50 keys")
-        for k, val in v.items():
-            if len(k) > 100:
-                raise ValueError("attributes: key too long")
-            if isinstance(val, str) and len(val) > 1000:
-                raise ValueError("attributes: value too long")
-        return v
+    attributes: BoundedAttributes = Field(default_factory=dict)
 
 
 class CustomerUpdate(Strict):
     name: str | None = Field(default=None, min_length=1, max_length=200)
     phone: str | None = Field(default=None, max_length=32)
     status: Literal["lead", "active", "dormant", "churned"] | None = None
-    attributes: dict[str, str | int | float | bool] | None = None
+    attributes: BoundedAttributes | None = None
 
 
 class CustomerOut(BaseModel):

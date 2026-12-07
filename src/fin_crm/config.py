@@ -11,7 +11,8 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://crm:crm@localhost:5432/fin_crm"
     # Request DSN: non-owner role, RLS enforced (never bypass)
     app_database_url: str = "postgresql+psycopg://crm_app:crm_app@localhost:5432/fin_crm"
-    jwt_secret: str = "dev-secret-change-me-dev-secret-change-me-32"
+    # Required — no default: a known signing key in a public repo is a forgeable token.
+    jwt_secret: str
     jwt_ttl_minutes: int = 60
     bcrypt_rounds: int = 12
     # Agent LLM (OpenAI-compatible endpoint; Groq works out of the box)
@@ -27,5 +28,8 @@ class Settings(BaseSettings):
 def get_settings() -> Settings:
     s = Settings()
     if len(s.jwt_secret) < 32:
-        raise ValueError("CRM_JWT_SECRET must be at least 32 characters")
+        raise ValueError(
+            "CRM_JWT_SECRET must be set to at least 32 characters "
+            '(generate: python -c "import secrets; print(secrets.token_urlsafe(48))")'
+        )
     return s

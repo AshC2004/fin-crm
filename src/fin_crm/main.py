@@ -34,7 +34,7 @@ def signup(req: SignupRequest) -> TokenResponse:
         user = User(email=req.email, password_hash=hash_password(req.password), role="agent")
         session.add(user)
         session.flush()
-        return TokenResponse(access_token=create_token(user.id, user.role))
+        return TokenResponse(access_token=create_token(user.id))
 
 
 @router.post("/auth/login", response_model=TokenResponse)
@@ -45,7 +45,7 @@ def login(req: LoginRequest) -> TokenResponse:
         user = session.scalar(select(User).where(User.email == req.email))
     if user is None or not verify_password(req.password, user.password_hash):
         raise HTTPException(401, "invalid credentials")
-    return TokenResponse(access_token=create_token(user.id, user.role))
+    return TokenResponse(access_token=create_token(user.id))
 
 
 @router.get("/customers", response_model=list[CustomerOut])
