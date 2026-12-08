@@ -1,0 +1,80 @@
+{
+  "pairs": 40,
+  "threshold": 0.4,
+  "confusion": {
+    "tp": 20,
+    "fn": 0,
+    "tn": 20,
+    "fp": 0
+  },
+  "recall_grounded": 1.0,
+  "false_serve_rate": 0.0,
+  "score_ranges": {
+    "grounded": [
+      0.4444,
+      0.9167
+    ],
+    "hallucinated": [
+      0.0769,
+      0.3636
+    ]
+  },
+  "sweep": [
+    {
+      "threshold": 0.2,
+      "recall_grounded": 1.0,
+      "false_serve_rate": 0.15
+    },
+    {
+      "threshold": 0.25,
+      "recall_grounded": 1.0,
+      "false_serve_rate": 0.1
+    },
+    {
+      "threshold": 0.3,
+      "recall_grounded": 1.0,
+      "false_serve_rate": 0.05
+    },
+    {
+      "threshold": 0.35,
+      "recall_grounded": 1.0,
+      "false_serve_rate": 0.05
+    },
+    {
+      "threshold": 0.4,
+      "recall_grounded": 1.0,
+      "false_serve_rate": 0.0
+    },
+    {
+      "threshold": 0.45,
+      "recall_grounded": 0.95,
+      "false_serve_rate": 0.0
+    },
+    {
+      "threshold": 0.5,
+      "recall_grounded": 0.95,
+      "false_serve_rate": 0.0
+    },
+    {
+      "threshold": 0.55,
+      "recall_grounded": 0.85,
+      "false_serve_rate": 0.0
+    },
+    {
+      "threshold": 0.6,
+      "recall_grounded": 0.85,
+      "false_serve_rate": 0.0
+    },
+    {
+      "threshold": 0.65,
+      "recall_grounded": 0.65,
+      "false_serve_rate": 0.0
+    },
+    {
+      "threshold": 0.7,
+      "recall_grounded": 0.55,
+      "false_serve_rate": 0.0
+    }
+  ],
+  "failures": []
+}

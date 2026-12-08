@@ -15,9 +15,9 @@ jobs:
           python-version: "3.12"
       - run: uv sync --group dev
       - name: Offline unit tests
-        run: uv run pytest tests/test_units.py -q
+        run: uv run pytest tests/test_units.py tests/test_gate_benchmark.py -q
       - name: Lint
-        run: uv run ruff check src tests
+        run: uv run ruff check src tests benchmarks scripts
 
   rls-integration:
     runs-on: ubuntu-latest

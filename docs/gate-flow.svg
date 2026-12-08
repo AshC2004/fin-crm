@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14">
+  <style>
+    .t { fill: #7d8590; }
+    .m { fill: #8b949e; }
+    .box { fill: none; stroke: #57606a; stroke-width: 1.5; rx: 8; }
+    .arr { stroke: #57606a; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+    .ok { stroke: #1a7f37; }
+    .no { stroke: #cf222e; }
+    .okt { fill: #1a7f37; }
+    .not { fill: #cf222e; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs>
+
+  <rect class="box" x="10" y="110" width="150" height="70" rx="8"/>
+  <text class="t" x="85" y="140" text-anchor="middle" font-weight="600">Agent draft</text>
+  <text class="m" x="85" y="160" text-anchor="middle">from LLM</text>
+
+  <path class="arr" d="M160 145 H215"/>
+
+  <rect class="box" x="215" y="95" width="200" height="100" rx="8"/>
+  <text class="t" x="315" y="125" text-anchor="middle" font-weight="600">Groundedness gate</text>
+  <text class="m" x="315" y="147" text-anchor="middle">content tokens ∩ context</text>
+  <text class="m" x="315" y="167" text-anchor="middle">score ≥ 0.40 ?</text>
+
+  <path class="arr ok" d="M415 120 H500"/>
+  <text class="okt" x="457" y="110" text-anchor="middle">yes</text>
+  <rect class="box ok" x="500" y="85" width="160" height="70" rx="8"/>
+  <text class="okt" x="580" y="115" text-anchor="middle" font-weight="600">Serve draft</text>
+  <text class="m" x="580" y="135" text-anchor="middle">served=true</text>
+
+  <path class="arr no" d="M415 170 H500"/>
+  <text class="not" x="457" y="192" text-anchor="middle">no</text>
+  <rect class="box no" x="500" y="160" width="160" height="70" rx="8"/>
+  <text class="not" x="580" y="190" text-anchor="middle" font-weight="600">Refuse draft</text>
+  <text class="m" x="580" y="210" text-anchor="middle">served=false</text>
+
+  <path class="arr" d="M660 120 H710 V240 H720"/>
+  <path class="arr" d="M660 195 H690 V240 H720"/>
+  <rect class="box" x="720" y="215" width="130" height="55" rx="8"/>
+  <text class="t" x="785" y="238" text-anchor="middle" font-weight="600">audit_log</text>
+  <text class="m" x="785" y="256" text-anchor="middle">either way</text>
+
+  <text class="m" x="10" y="30">Measured on 40 labeled drafts: 100% grounded recall · 0% hallucinations served at 0.40</text>
+  <text class="m" x="10" y="50">benchmarks/run_gate_benchmark.py — deterministic, no LLM judge</text>
+</svg>

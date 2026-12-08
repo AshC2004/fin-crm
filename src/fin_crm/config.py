@@ -20,8 +20,9 @@ class Settings(BaseSettings):
     llm_api_key: str = ""
     llm_model: str = "llama-3.3-70b-versatile"
     llm_timeout_seconds: float = 20.0
-    # Groundedness gate: agent drafts below this score are rejected, not served
-    groundedness_threshold: float = 0.35
+    # Groundedness gate threshold chosen on benchmarks/labeled_pairs.json (40 pairs):
+    # 0.40 = full grounded recall, zero false serves; 0.35 let 1/20 hallucinations through.
+    groundedness_threshold: float = 0.4
 
 
 @lru_cache

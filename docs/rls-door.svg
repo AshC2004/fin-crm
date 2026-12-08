@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14">
+  <style>
+    .t { fill: #7d8590; }
+    .m { fill: #8b949e; }
+    .box { fill: none; stroke: #57606a; stroke-width: 1.5; }
+    .arr { stroke: #57606a; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+    .db { fill: none; stroke: #0969da; stroke-width: 1.5; }
+    .yes { fill: #1a7f37; }
+    .no { fill: #cf222e; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs>
+
+  <rect class="box" x="10" y="60" width="140" height="60" rx="8"/>
+  <text class="t" x="80" y="85" text-anchor="middle" font-weight="600">Human client</text>
+  <text class="m" x="80" y="105" text-anchor="middle">JWT</text>
+
+  <rect class="box" x="10" y="180" width="140" height="60" rx="8"/>
+  <text class="t" x="80" y="205" text-anchor="middle" font-weight="600">AI agent</text>
+  <text class="m" x="80" y="225" text-anchor="middle">MCP → same JWT</text>
+
+  <path class="arr" d="M150 90 H220 V140 H250"/>
+  <path class="arr" d="M150 210 H220 V160 H250"/>
+
+  <rect class="box" x="250" y="120" width="180" height="60" rx="8"/>
+  <text class="t" x="340" y="145" text-anchor="middle" font-weight="600">FastAPI</text>
+  <text class="m" x="340" y="165" text-anchor="middle">identity from DB, not token</text>
+
+  <path class="arr" d="M430 150 H490"/>
+  <text class="m" x="460" y="140" text-anchor="middle">SET LOCAL</text>
+
+  <rect class="db" x="490" y="90" width="200" height="120" rx="10"/>
+  <text class="t" x="590" y="118" text-anchor="middle" font-weight="600">Postgres · crm_app</text>
+  <text class="m" x="590" y="140" text-anchor="middle">RLS FORCED</text>
+  <text class="yes" x="590" y="164" text-anchor="middle">own rows ✓</text>
+  <text class="no" x="590" y="186" text-anchor="middle">others' rows → 0 / 404</text>
+
+  <path class="arr" d="M690 150 H740"/>
+  <rect class="box" x="740" y="120" width="110" height="60" rx="8"/>
+  <text class="t" x="795" y="145" text-anchor="middle" font-weight="600">Response</text>
+  <text class="m" x="795" y="165" text-anchor="middle">fail closed</text>
+
+  <text class="m" x="10" y="30">One door for humans and agents: the non-owner role cannot bypass row policies.</text>
+  <text class="m" x="10" y="290">Missing identity context → zero rows. Forged owner_id → WITH CHECK rejects. Admin = policy branch, not code branch.</text>
+  <text class="m" x="10" y="312">Proven by 6 SQL-level + 6 API + 4 MCP integration tests against real Postgres.</text>
+</svg>
