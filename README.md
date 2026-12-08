@@ -55,7 +55,20 @@ curl -s "localhost:8000/agent/customers/<id>/draft" -H "authorization: Bearer $T
 | `GET/POST /customers/{id}/interactions` | Notes/calls/emails/meetings, RLS via customer |
 | `POST /agent/customers/{id}/draft` | Groundedness-gated outreach draft + audit row |
 
-## Tests — 27 total, no LLM key needed
+## MCP server — agents use the same door as humans
+
+`fin-crm-mcp` exposes five typed tools (`list_customers`, `get_customer`, `add_customer`, `log_interaction`, `draft_outreach`) over stdio. Every call goes through the HTTP API with the agent's own JWT — RLS, schema bounds, and the groundedness gate apply identically. There is no direct DB path in the MCP layer, so an agent cannot bypass a control a human cannot bypass.
+
+```jsonc
+// Claude Desktop / any MCP client
+{ "mcpServers": { "fin-crm": {
+    "command": "fin-crm-mcp",
+    "env": { "FIN_CRM_URL": "http://localhost:8000",
+             "FIN_CRM_EMAIL": "agent@example.com",
+             "FIN_CRM_PASSWORD": "…" } } } }
+```
+
+## Tests — 31 total, no LLM key needed
 
 ```bash
 uv sync --group dev
@@ -65,6 +78,7 @@ export CRM_TEST_DATABASE_URL=postgresql://crm:crm@localhost:5432/fin_crm
 export CRM_TEST_APP_DATABASE_URL=postgresql://crm_app:crm_app@localhost:5432/fin_crm
 uv run pytest tests/test_rls_integration.py -q  # 6 SQL-level: isolation, fail-closed, forged owner
 uv run pytest tests/test_api_integration.py -q  # 6 end-to-end: JWT→RLS→gate→audit (LLM stubbed)
+uv run pytest tests/test_mcp_integration.py -q  # 4 MCP tools end-to-end: no control bypass
 ```
 
 What the suites prove: cross-agent isolation at SQL and HTTP level, missing-context fail-closed, forged-owner write rejection, admin visibility, signup role-escalation rejection (422), immediate rejection of deleted-user tokens and demoted roles, attributes payload bounds on POST and PATCH, hallucinated draft refused with an `agent.draft.rejected` audit row, grounded draft served with an `agent.draft` audit row.

@@ -47,3 +47,5 @@ jobs:
         run: uv run pytest tests/test_rls_integration.py -q
       - name: API end-to-end (JWT, RLS, agent gate, audit)
         run: uv run pytest tests/test_api_integration.py -q
+      - name: MCP agent tools end-to-end (no control bypass)
+        run: uv run pytest tests/test_mcp_integration.py -q
