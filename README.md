@@ -1,5 +1,8 @@
 # fin-crm
 
+[![tests](https://github.com/AshC2004/fin-crm/actions/workflows/tests.yml/badge.svg)](https://github.com/AshC2004/fin-crm/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A fintech-style CRM where the database — not the application code — is the last line of defense for customer data, and the AI agent cannot ship a hallucination even if the model produces one.
 
 Two ideas, enforced in code:
