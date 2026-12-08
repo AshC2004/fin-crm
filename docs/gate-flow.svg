@@ -41,6 +41,6 @@
   <text class="t" x="785" y="238" text-anchor="middle" font-weight="600">audit_log</text>
   <text class="m" x="785" y="256" text-anchor="middle">either way</text>
 
-  <text class="m" x="10" y="30">Measured on 40 labeled drafts: 100% grounded recall · 0% hallucinations served at 0.40</text>
-  <text class="m" x="10" y="50">benchmarks/run_gate_benchmark.py — deterministic, no LLM judge</text>
+  <text class="m" x="10" y="30">Measured on 52 labeled drafts: easy subset 100% recall / 0% fabrications served</text>
+  <text class="m" x="10" y="50">hard subset limits documented: status-flips pass, paraphrase refused - review path owns them</text>
 </svg>

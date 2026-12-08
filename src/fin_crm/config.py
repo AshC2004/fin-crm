@@ -20,8 +20,10 @@ class Settings(BaseSettings):
     llm_api_key: str = ""
     llm_model: str = "llama-3.3-70b-versatile"
     llm_timeout_seconds: float = 20.0
-    # Groundedness gate threshold chosen on benchmarks/labeled_pairs.json (40 pairs):
-    # 0.40 = full grounded recall, zero false serves; 0.35 let 1/20 hallucinations through.
+    # Gate threshold: 0.40 keeps the easy labeled subset perfect (100% recall,
+    # 0% false serves). Hard-subset limits are measured and documented, not
+    # hidden: lexical gates cannot see status-flip fabrications or heavy
+    # paraphrase; the review path (refused drafts retained in audit_log) owns those.
     groundedness_threshold: float = 0.4
 
 

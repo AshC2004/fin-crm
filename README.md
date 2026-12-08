@@ -8,7 +8,7 @@ A fintech-style CRM where the database — not the application code — is the l
 Two ideas, enforced in code:
 
 1. **Postgres Row-Level Security as the authorization backstop.** The API connects as a non-owner role (`crm_app`) with RLS *forced*. Every request transaction sets the caller's identity via `set_config('app.user_id', …, true)`; policies filter every row on it. A query bug can leak nothing: missing context means zero rows, and a forged `owner_id` is rejected by `WITH CHECK`. Admin visibility is a policy branch, not an `if` statement.
-2. **A groundedness gate in front of the agent.** Drafted outreach is scored against the exact customer context that was sent to the model (token overlap, deterministic, no LLM judge). Below threshold → the draft is **not served**, and the rejection is written to `audit_log` alongside served drafts. Every agent action is attributable.
+2. **A groundedness gate in front of the agent, with its limits measured.** Drafted outreach is scored against the exact customer context sent to the model (token overlap, deterministic, no LLM judge). Below threshold → **not served**, and the refused draft is *retained* in `audit_log` for review. The benchmark publishes the hard cases the gate fails — status-flip fabrications pass, heavy paraphrase is refused — and the audit/review layer owns exactly those.
 
 ![One door for humans and agents: RLS forced on the non-owner role](docs/rls-door.svg)
 
@@ -72,7 +72,7 @@ curl -s "localhost:8000/agent/customers/<id>/draft" -H "authorization: Bearer $T
              "FIN_CRM_PASSWORD": "…" } } } }
 ```
 
-## Tests — 32 total, no LLM key needed
+## Tests — 33 total, no LLM key needed
 
 ```bash
 uv sync --group dev
@@ -87,23 +87,28 @@ uv run pytest tests/test_mcp_integration.py -q  # 4 MCP tools end-to-end: no con
 
 What the suites prove: cross-agent isolation at SQL and HTTP level, missing-context fail-closed, forged-owner write rejection, admin visibility, signup role-escalation rejection (422), immediate rejection of deleted-user tokens and demoted roles, attributes payload bounds on POST and PATCH, hallucinated draft refused with an `agent.draft.rejected` audit row, grounded draft served with an `agent.draft` audit row.
 
-## Gate benchmark — the threshold is measured, not guessed
+## Gate benchmark — including the cases the gate fails
 
-40 hand-labeled (context, draft) pairs — 20 grounded outreach drafts, 20 with invented loans/rates/returns/commitments — in [`benchmarks/labeled_pairs.json`](benchmarks/labeled_pairs.json). Regenerate:
+52 hand-labeled (context, draft) pairs in [`benchmarks/labeled_pairs.json`](benchmarks/labeled_pairs.json): an **easy** subset (40: 20 grounded, 20 fabrications with foreign vocabulary) and a deliberately **hard** subset (12: 6 fabrications reusing only context tokens while flipping status — "discussed" → "confirmed" — and 6 grounded heavy paraphrases with almost no shared tokens). Regenerate:
 
 ```bash
 python benchmarks/run_gate_benchmark.py   # writes benchmarks/gate_results.json
 ```
 
-| Threshold | Grounded recall | Hallucinations served |
-|---|---|---|
-| 0.30 | 100% | 5% (1/20) |
-| 0.35 | 100% | 5% (1/20) |
-| **0.40 (shipped)** | **100%** | **0%** |
-| 0.45 | 95% | 0% |
-| 0.55 | 85% | 0% |
+At the shipped default (0.40):
 
-The default moved 0.35 → 0.40 *because of this benchmark*: at 0.35 a hallucinated bankruptcy notice sharing vocabulary with the context ("fund", "2 lakh") scored 0.364 and slipped through. A CI regression test (`tests/test_gate_benchmark.py`) fails the build if the shipped default stops holding 100% recall / 0% false serves on these pairs. Limits stated plainly: 40 pairs is a smoke-scale benchmark, token overlap can be fooled by vocabulary-sharing fabrications (see the h14 failure at 0.35), and the audit log is the review backstop — this is a floor, not a semantic proof.
+| Subset | Grounded recall | Fabrications served |
+|---|---|---|
+| Easy (40 pairs) | 100% | 0% |
+| Hard (12 pairs) | 0% (paraphrases refused) | 100% (status-flips pass) |
+| Overall (52) | 77% | 23% |
+
+**Read the hard row before trusting the easy row.** A lexical gate cannot see a status flip built from context vocabulary, and it refuses faithful paraphrase that shares no tokens. No threshold fixes both: the sweep trades one against the other (0.40 chosen because it keeps the easy subset perfect while the hard failures are structural, not tunable). That is why the design has two layers:
+
+1. **Serve-time gate** — cheap, deterministic, stops foreign-vocabulary fabrication (the common LLM failure) before it reaches a customer.
+2. **Review path** — every refused draft is *retained* in its owner/admin-scoped `audit_log` row (`detail.draft`), so heavy paraphrases can be rescued by review, and served drafts remain attributable. Status-flip fabrications that pass the gate are exactly what the audit trail exists to catch; a semantic checker (e.g. [llm-eval-harness](https://github.com/AshC2004/llm-eval-harness) sentence attribution) is the documented upgrade path, not something a token count can do.
+
+CI contract tests (`tests/test_gate_benchmark.py`) pin both the easy-subset guarantee and the hard-subset limits — if either number moves, the README must move in the same commit. 52 pairs is smoke-scale, not paper-grade; the honest claim is the split, not a single accuracy figure.
 
 ## Design notes
 

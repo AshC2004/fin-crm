@@ -93,6 +93,10 @@ def draft_outreach(customer_id: uuid.UUID, req: DraftRequest, identity: Identity
                     "groundedness": round(score, 4),
                     "model": get_settings().llm_model,
                     "served": served,
+                    # Refusal is not deletion: the draft is retained in the
+                    # owner/admin-scoped audit row so review can rescue heavy
+                    # paraphrases and catch vocabulary-reusing fabrications.
+                    **({} if served else {"draft": draft}),
                 },
             )
         )

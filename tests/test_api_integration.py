@@ -159,7 +159,10 @@ class TestApiE2E:
         assert served.json()["served"] is True
 
         with psycopg.connect(OWNER_URL) as conn:
-            actions = [r[0] for r in conn.execute(
-                "SELECT action FROM audit_log WHERE customer_id = %s ORDER BY created_at", (cid,)
-            )]
-        assert actions == ["agent.draft.rejected", "agent.draft"]
+            rows = list(conn.execute(
+                "SELECT action, detail FROM audit_log WHERE customer_id = %s ORDER BY created_at", (cid,)
+            ))
+        assert [r[0] for r in rows] == ["agent.draft.rejected", "agent.draft"]
+        # Refused draft retained for the review path; served draft not duplicated into audit.
+        assert "500000" in rows[0][1]["draft"]
+        assert "draft" not in rows[1][1]

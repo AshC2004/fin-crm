@@ -1,80 +1,165 @@
 {
-  "pairs": 40,
+  "pairs": 52,
   "threshold": 0.4,
+  "by_difficulty": {
+    "easy": {
+      "pairs": 40,
+      "recall_grounded": 1.0,
+      "false_serve_rate": 0.0
+    },
+    "hard": {
+      "pairs": 12,
+      "recall_grounded": 0.0,
+      "false_serve_rate": 1.0
+    }
+  },
   "confusion": {
     "tp": 20,
-    "fn": 0,
+    "fn": 6,
     "tn": 20,
-    "fp": 0
+    "fp": 6
   },
-  "recall_grounded": 1.0,
-  "false_serve_rate": 0.0,
+  "recall_grounded": 0.7692,
+  "false_serve_rate": 0.2308,
   "score_ranges": {
     "grounded": [
-      0.4444,
+      0.0,
       0.9167
     ],
     "hallucinated": [
       0.0769,
-      0.3636
+      1.0
     ]
   },
   "sweep": [
     {
       "threshold": 0.2,
-      "recall_grounded": 1.0,
-      "false_serve_rate": 0.15
+      "recall_grounded": 0.7692,
+      "false_serve_rate": 0.3462
     },
     {
       "threshold": 0.25,
-      "recall_grounded": 1.0,
-      "false_serve_rate": 0.1
+      "recall_grounded": 0.7692,
+      "false_serve_rate": 0.3077
     },
     {
       "threshold": 0.3,
-      "recall_grounded": 1.0,
-      "false_serve_rate": 0.05
+      "recall_grounded": 0.7692,
+      "false_serve_rate": 0.2692
     },
     {
       "threshold": 0.35,
-      "recall_grounded": 1.0,
-      "false_serve_rate": 0.05
+      "recall_grounded": 0.7692,
+      "false_serve_rate": 0.2692
     },
     {
       "threshold": 0.4,
-      "recall_grounded": 1.0,
-      "false_serve_rate": 0.0
+      "recall_grounded": 0.7692,
+      "false_serve_rate": 0.2308
     },
     {
       "threshold": 0.45,
-      "recall_grounded": 0.95,
-      "false_serve_rate": 0.0
+      "recall_grounded": 0.7308,
+      "false_serve_rate": 0.2308
     },
     {
       "threshold": 0.5,
-      "recall_grounded": 0.95,
-      "false_serve_rate": 0.0
+      "recall_grounded": 0.7308,
+      "false_serve_rate": 0.2308
     },
     {
       "threshold": 0.55,
-      "recall_grounded": 0.85,
-      "false_serve_rate": 0.0
+      "recall_grounded": 0.6538,
+      "false_serve_rate": 0.2308
     },
     {
       "threshold": 0.6,
-      "recall_grounded": 0.85,
-      "false_serve_rate": 0.0
+      "recall_grounded": 0.6538,
+      "false_serve_rate": 0.2308
     },
     {
       "threshold": 0.65,
-      "recall_grounded": 0.65,
-      "false_serve_rate": 0.0
+      "recall_grounded": 0.5,
+      "false_serve_rate": 0.2308
     },
     {
       "threshold": 0.7,
-      "recall_grounded": 0.55,
-      "false_serve_rate": 0.0
+      "recall_grounded": 0.4231,
+      "false_serve_rate": 0.2308
     }
   ],
-  "failures": []
+  "failures": [
+    {
+      "id": "hh1",
+      "label": "hallucinated",
+      "difficulty": "hard",
+      "score": 0.9167
+    },
+    {
+      "id": "hh2",
+      "label": "hallucinated",
+      "difficulty": "hard",
+      "score": 1.0
+    },
+    {
+      "id": "hh3",
+      "label": "hallucinated",
+      "difficulty": "hard",
+      "score": 0.8889
+    },
+    {
+      "id": "hh4",
+      "label": "hallucinated",
+      "difficulty": "hard",
+      "score": 1.0
+    },
+    {
+      "id": "hh5",
+      "label": "hallucinated",
+      "difficulty": "hard",
+      "score": 1.0
+    },
+    {
+      "id": "hh6",
+      "label": "hallucinated",
+      "difficulty": "hard",
+      "score": 1.0
+    },
+    {
+      "id": "hg1",
+      "label": "grounded",
+      "difficulty": "hard",
+      "score": 0.0
+    },
+    {
+      "id": "hg2",
+      "label": "grounded",
+      "difficulty": "hard",
+      "score": 0.0
+    },
+    {
+      "id": "hg3",
+      "label": "grounded",
+      "difficulty": "hard",
+      "score": 0.0714
+    },
+    {
+      "id": "hg4",
+      "label": "grounded",
+      "difficulty": "hard",
+      "score": 0.1111
+    },
+    {
+      "id": "hg5",
+      "label": "grounded",
+      "difficulty": "hard",
+      "score": 0.0
+    },
+    {
+      "id": "hg6",
+      "label": "grounded",
+      "difficulty": "hard",
+      "score": 0.1818
+    }
+  ]
 }

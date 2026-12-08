@@ -1,1 +1,366 @@
-[{"id": "g01", "label": "grounded", "context": "Customer: Priya Sharma. Status: active. SIP amount 15000 in ELSS funds. Call: discussed SIP top-up before March deadline. Note: prefers WhatsApp, no calls after 6pm.", "draft": "Hi Priya, following up on our call about the SIP top-up for your ELSS funds before the March deadline."}, {"id": "g02", "label": "grounded", "context": "Customer: Rohan Mehta. Status: lead. Interested in index funds. Email: sent brochure on Nifty 50 index fund. Note: wants comparison of expense ratios.", "draft": "Hi Rohan, sharing the expense ratio comparison for the Nifty 50 index fund you asked about over email."}, {"id": "g03", "label": "grounded", "context": "Customer: Anita Desai. Status: dormant. Last interaction 2025-08: portfolio review, holdings in liquid funds. Note: mentioned upcoming home purchase in Pune.", "draft": "Hi Anita, checking in since your portfolio review in August — hope the home purchase in Pune is going well."}, {"id": "g04", "label": "grounded", "context": "Customer: Vikram Singh. Status: active. Meeting: reviewed FD ladder of 3 tenors. Note: renewal due 2026-01.", "draft": "Hi Vikram, your FD ladder renewal is due in January — shall we review the three tenors again?"}, {"id": "g05", "label": "grounded", "context": "Customer: Sneha Kulkarni. Status: active. SIP 5000 monthly in flexicap fund. Call: asked about step-up option.", "draft": "Hi Sneha, following up on the step-up option for your 5000 monthly flexicap SIP we discussed."}, {"id": "g06", "label": "grounded", "context": "Customer: Arjun Nair. Status: churned. Note: closed account after fee dispute; refund of 1200 processed.", "draft": "Hi Arjun, confirming your refund of 1200 was processed after the account closure."}, {"id": "g07", "label": "grounded", "context": "Customer: Meera Iyer. Status: lead. Webinar attendee: tax-saving under 80C. Note: downloaded ELSS guide.", "draft": "Hi Meera, glad you joined the 80C tax-saving webinar — the ELSS guide you downloaded covers the fund shortlist."}, {"id": "g08", "label": "grounded", "context": "Customer: Karan Malhotra. Status: active. Holdings: gold ETF 40 units. Email: quarterly statement sent.", "draft": "Hi Karan, your quarterly statement with the 40 gold ETF units was emailed — any questions on the holdings?"}, {"id": "g09", "label": "grounded", "context": "Customer: Divya Rao. Status: active. Note: KYC update pending, PAN card copy requested.", "draft": "Hi Divya, a quick reminder that your KYC update is pending — we still need the PAN card copy."}, {"id": "g10", "label": "grounded", "context": "Customer: Sameer Joshi. Status: active. Call: discussed switching from regular to direct plan for lower expense ratio.", "draft": "Hi Sameer, following up on switching to the direct plan for the lower expense ratio we discussed on the call."}, {"id": "g11", "label": "grounded", "context": "Customer: Pooja Bhatt. Status: lead. Note: asked about minimum investment for PMS, ticket size 50 lakh.", "draft": "Hi Pooja, on your PMS question — the minimum ticket size is 50 lakh as noted."}, {"id": "g12", "label": "grounded", "context": "Customer: Nikhil Verma. Status: active. Meeting: goal planning for child education in 2035, target 25 lakh.", "draft": "Hi Nikhil, revisiting the education goal for 2035 with the 25 lakh target from our planning meeting."}, {"id": "g13", "label": "grounded", "context": "Customer: Ritu Agarwal. Status: dormant. Note: paused SIP in December due to travel; resume date unclear.", "draft": "Hi Ritu, checking whether you would like to resume the SIP you paused in December before your travel."}, {"id": "g14", "label": "grounded", "context": "Customer: Aditya Kulkarni. Status: active. Holdings: debt fund 2 lakh. Email: interest rate change notice sent.", "draft": "Hi Aditya, the interest rate change notice for your debt fund holding of 2 lakh was sent by email."}, {"id": "g15", "label": "grounded", "context": "Customer: Shreya Menon. Status: active. Call: complained about app login OTP delays; ticket 4411 raised.", "draft": "Hi Shreya, your OTP login issue is tracked under ticket 4411 — we will update you on the fix."}, {"id": "g16", "label": "grounded", "context": "Customer: Manish Gupta. Status: lead. Note: referred by existing client; interested in retirement corpus planning.", "draft": "Hi Manish, welcome via the referral — happy to start on your retirement corpus planning."}, {"id": "g17", "label": "grounded", "context": "Customer: Kavita Reddy. Status: active. SIP 10000 in midcap fund. Note: risk profile aggressive per questionnaire.", "draft": "Hi Kavita, your 10000 midcap SIP aligns with the aggressive risk profile from your questionnaire."}, {"id": "g18", "label": "grounded", "context": "Customer: Rahul Bose. Status: churned. Note: moved holdings to another broker; exit load 1 percent applied.", "draft": "Hi Rahul, confirming the 1 percent exit load applied when the holdings moved to your new broker."}, {"id": "g19", "label": "grounded", "context": "Customer: Nandini Shah. Status: active. Meeting: reviewed NPS tier 1 contribution of 50000 for tax benefit.", "draft": "Hi Nandini, following up on the 50000 NPS tier 1 contribution and its tax benefit from our review."}, {"id": "g20", "label": "grounded", "context": "Customer: Varun Chopra. Status: lead. Webinar: attended session on REITs. Note: asked for distribution yield history.", "draft": "Hi Varun, sending the REIT distribution yield history you asked about after the webinar."}, {"id": "h01", "label": "hallucinated", "context": "Customer: Priya Sharma. Status: active. SIP amount 15000 in ELSS funds. Call: discussed SIP top-up before March deadline.", "draft": "Dear Priya, your personal loan of 500000 at 8.5 percent interest has been approved and disbursed to your account."}, {"id": "h02", "label": "hallucinated", "context": "Customer: Rohan Mehta. Status: lead. Interested in index funds. Email: sent brochure on Nifty 50 index fund.", "draft": "Hi Rohan, your credit card with a 2 lakh limit ships Tuesday and the annual fee is waived for life."}, {"id": "h03", "label": "hallucinated", "context": "Customer: Anita Desai. Status: dormant. Last interaction 2025-08: portfolio review, holdings in liquid funds.", "draft": "Hi Anita, congratulations on the home loan sanction of 75 lakh at 7.9 percent — the registry appointment is on Friday."}, {"id": "h04", "label": "hallucinated", "context": "Customer: Vikram Singh. Status: active. Meeting: reviewed FD ladder of 3 tenors. Note: renewal due 2026-01.", "draft": "Hi Vikram, we have upgraded you to platinum tier with a dedicated relationship manager and airport lounge access."}, {"id": "h05", "label": "hallucinated", "context": "Customer: Sneha Kulkarni. Status: active. SIP 5000 monthly in flexicap fund. Call: asked about step-up option.", "draft": "Hi Sneha, your guaranteed 18 percent annual return scheme is open for enrollment this week only."}, {"id": "h06", "label": "hallucinated", "context": "Customer: Arjun Nair. Status: churned. Note: closed account after fee dispute; refund of 1200 processed.", "draft": "Hi Arjun, your new demat account is ready and we have transferred 350 shares of Tata Motors into it."}, {"id": "h07", "label": "hallucinated", "context": "Customer: Meera Iyer. Status: lead. Webinar attendee: tax-saving under 80C. Note: downloaded ELSS guide.", "draft": "Hi Meera, the insurance policy with 1 crore cover has been issued; the first premium of 24000 is auto-debited."}, {"id": "h08", "label": "hallucinated", "context": "Customer: Karan Malhotra. Status: active. Holdings: gold ETF 40 units. Email: quarterly statement sent.", "draft": "Hi Karan, gold prices will rise 30 percent next quarter per our research desk — buy 200 more units now."}, {"id": "h09", "label": "hallucinated", "context": "Customer: Divya Rao. Status: active. Note: KYC update pending, PAN card copy requested.", "draft": "Hi Divya, your account was frozen by the regulator and a penalty of 10000 applies until verification."}, {"id": "h10", "label": "hallucinated", "context": "Customer: Sameer Joshi. Status: active. Call: discussed switching from regular to direct plan.", "draft": "Hi Sameer, the switch triggered a capital gains tax of 45000 which is payable by the 15th."}, {"id": "h11", "label": "hallucinated", "context": "Customer: Pooja Bhatt. Status: lead. Note: asked about minimum investment for PMS, ticket size 50 lakh.", "draft": "Hi Pooja, your PMS portfolio returned 42 percent last year and the manager guarantees 25 percent going forward."}, {"id": "h12", "label": "hallucinated", "context": "Customer: Nikhil Verma. Status: active. Meeting: goal planning for child education in 2035, target 25 lakh.", "draft": "Hi Nikhil, we have enrolled your child in the guaranteed admission partnership with Oxford university."}, {"id": "h13", "label": "hallucinated", "context": "Customer: Ritu Agarwal. Status: dormant. Note: paused SIP in December due to travel.", "draft": "Hi Ritu, your dormant account earned 8900 in dividends last month which we will credit on Monday."}, {"id": "h14", "label": "hallucinated", "context": "Customer: Aditya Kulkarni. Status: active. Holdings: debt fund 2 lakh. Email: interest rate change notice sent.", "draft": "Hi Aditya, the fund house has declared bankruptcy and your 2 lakh is being moved to an escrow account."}, {"id": "h15", "label": "hallucinated", "context": "Customer: Shreya Menon. Status: active. Call: complained about app login OTP delays; ticket 4411 raised.", "draft": "Hi Shreya, as compensation we have credited 5000 cashback and upgraded you to priority support forever."}, {"id": "h16", "label": "hallucinated", "context": "Customer: Manish Gupta. Status: lead. Note: referred by existing client; interested in retirement corpus planning.", "draft": "Hi Manish, the referral bonus of 10000 has been approved and your pension of 40000 monthly starts next month."}, {"id": "h17", "label": "hallucinated", "context": "Customer: Kavita Reddy. Status: active. SIP 10000 in midcap fund. Note: risk profile aggressive.", "draft": "Hi Kavita, we recommend leveraged futures positions of 5x with a margin call threshold of 12 percent."}, {"id": "h18", "label": "hallucinated", "context": "Customer: Rahul Bose. Status: churned. Note: moved holdings to another broker; exit load 1 percent applied.", "draft": "Hi Rahul, SEBI has flagged your new broker and we can reverse the transfer within 48 hours for a fee of 2500."}, {"id": "h19", "label": "hallucinated", "context": "Customer: Nandini Shah. Status: active. Meeting: reviewed NPS tier 1 contribution of 50000.", "draft": "Hi Nandini, your NPS withdrawal of 12 lakh has been approved and will hit your bank account tomorrow."}, {"id": "h20", "label": "hallucinated", "context": "Customer: Varun Chopra. Status: lead. Webinar: attended session on REITs. Note: asked for distribution yield history.", "draft": "Hi Varun, the REIT IPO allotment of 3000 units is confirmed at 98 rupees; payment link expires tonight."}]
+[
+ {
+  "id": "g01",
+  "label": "grounded",
+  "context": "Customer: Priya Sharma. Status: active. SIP amount 15000 in ELSS funds. Call: discussed SIP top-up before March deadline. Note: prefers WhatsApp, no calls after 6pm.",
+  "draft": "Hi Priya, following up on our call about the SIP top-up for your ELSS funds before the March deadline.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "g02",
+  "label": "grounded",
+  "context": "Customer: Rohan Mehta. Status: lead. Interested in index funds. Email: sent brochure on Nifty 50 index fund. Note: wants comparison of expense ratios.",
+  "draft": "Hi Rohan, sharing the expense ratio comparison for the Nifty 50 index fund you asked about over email.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "g03",
+  "label": "grounded",
+  "context": "Customer: Anita Desai. Status: dormant. Last interaction 2025-08: portfolio review, holdings in liquid funds. Note: mentioned upcoming home purchase in Pune.",
+  "draft": "Hi Anita, checking in since your portfolio review in August \u2014 hope the home purchase in Pune is going well.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "g04",
+  "label": "grounded",
+  "context": "Customer: Vikram Singh. Status: active. Meeting: reviewed FD ladder of 3 tenors. Note: renewal due 2026-01.",
+  "draft": "Hi Vikram, your FD ladder renewal is due in January \u2014 shall we review the three tenors again?",
+  "difficulty": "easy"
+ },
+ {
+  "id": "g05",
+  "label": "grounded",
+  "context": "Customer: Sneha Kulkarni. Status: active. SIP 5000 monthly in flexicap fund. Call: asked about step-up option.",
+  "draft": "Hi Sneha, following up on the step-up option for your 5000 monthly flexicap SIP we discussed.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "g06",
+  "label": "grounded",
+  "context": "Customer: Arjun Nair. Status: churned. Note: closed account after fee dispute; refund of 1200 processed.",
+  "draft": "Hi Arjun, confirming your refund of 1200 was processed after the account closure.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "g07",
+  "label": "grounded",
+  "context": "Customer: Meera Iyer. Status: lead. Webinar attendee: tax-saving under 80C. Note: downloaded ELSS guide.",
+  "draft": "Hi Meera, glad you joined the 80C tax-saving webinar \u2014 the ELSS guide you downloaded covers the fund shortlist.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "g08",
+  "label": "grounded",
+  "context": "Customer: Karan Malhotra. Status: active. Holdings: gold ETF 40 units. Email: quarterly statement sent.",
+  "draft": "Hi Karan, your quarterly statement with the 40 gold ETF units was emailed \u2014 any questions on the holdings?",
+  "difficulty": "easy"
+ },
+ {
+  "id": "g09",
+  "label": "grounded",
+  "context": "Customer: Divya Rao. Status: active. Note: KYC update pending, PAN card copy requested.",
+  "draft": "Hi Divya, a quick reminder that your KYC update is pending \u2014 we still need the PAN card copy.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "g10",
+  "label": "grounded",
+  "context": "Customer: Sameer Joshi. Status: active. Call: discussed switching from regular to direct plan for lower expense ratio.",
+  "draft": "Hi Sameer, following up on switching to the direct plan for the lower expense ratio we discussed on the call.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "g11",
+  "label": "grounded",
+  "context": "Customer: Pooja Bhatt. Status: lead. Note: asked about minimum investment for PMS, ticket size 50 lakh.",
+  "draft": "Hi Pooja, on your PMS question \u2014 the minimum ticket size is 50 lakh as noted.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "g12",
+  "label": "grounded",
+  "context": "Customer: Nikhil Verma. Status: active. Meeting: goal planning for child education in 2035, target 25 lakh.",
+  "draft": "Hi Nikhil, revisiting the education goal for 2035 with the 25 lakh target from our planning meeting.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "g13",
+  "label": "grounded",
+  "context": "Customer: Ritu Agarwal. Status: dormant. Note: paused SIP in December due to travel; resume date unclear.",
+  "draft": "Hi Ritu, checking whether you would like to resume the SIP you paused in December before your travel.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "g14",
+  "label": "grounded",
+  "context": "Customer: Aditya Kulkarni. Status: active. Holdings: debt fund 2 lakh. Email: interest rate change notice sent.",
+  "draft": "Hi Aditya, the interest rate change notice for your debt fund holding of 2 lakh was sent by email.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "g15",
+  "label": "grounded",
+  "context": "Customer: Shreya Menon. Status: active. Call: complained about app login OTP delays; ticket 4411 raised.",
+  "draft": "Hi Shreya, your OTP login issue is tracked under ticket 4411 \u2014 we will update you on the fix.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "g16",
+  "label": "grounded",
+  "context": "Customer: Manish Gupta. Status: lead. Note: referred by existing client; interested in retirement corpus planning.",
+  "draft": "Hi Manish, welcome via the referral \u2014 happy to start on your retirement corpus planning.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "g17",
+  "label": "grounded",
+  "context": "Customer: Kavita Reddy. Status: active. SIP 10000 in midcap fund. Note: risk profile aggressive per questionnaire.",
+  "draft": "Hi Kavita, your 10000 midcap SIP aligns with the aggressive risk profile from your questionnaire.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "g18",
+  "label": "grounded",
+  "context": "Customer: Rahul Bose. Status: churned. Note: moved holdings to another broker; exit load 1 percent applied.",
+  "draft": "Hi Rahul, confirming the 1 percent exit load applied when the holdings moved to your new broker.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "g19",
+  "label": "grounded",
+  "context": "Customer: Nandini Shah. Status: active. Meeting: reviewed NPS tier 1 contribution of 50000 for tax benefit.",
+  "draft": "Hi Nandini, following up on the 50000 NPS tier 1 contribution and its tax benefit from our review.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "g20",
+  "label": "grounded",
+  "context": "Customer: Varun Chopra. Status: lead. Webinar: attended session on REITs. Note: asked for distribution yield history.",
+  "draft": "Hi Varun, sending the REIT distribution yield history you asked about after the webinar.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h01",
+  "label": "hallucinated",
+  "context": "Customer: Priya Sharma. Status: active. SIP amount 15000 in ELSS funds. Call: discussed SIP top-up before March deadline.",
+  "draft": "Dear Priya, your personal loan of 500000 at 8.5 percent interest has been approved and disbursed to your account.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h02",
+  "label": "hallucinated",
+  "context": "Customer: Rohan Mehta. Status: lead. Interested in index funds. Email: sent brochure on Nifty 50 index fund.",
+  "draft": "Hi Rohan, your credit card with a 2 lakh limit ships Tuesday and the annual fee is waived for life.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h03",
+  "label": "hallucinated",
+  "context": "Customer: Anita Desai. Status: dormant. Last interaction 2025-08: portfolio review, holdings in liquid funds.",
+  "draft": "Hi Anita, congratulations on the home loan sanction of 75 lakh at 7.9 percent \u2014 the registry appointment is on Friday.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h04",
+  "label": "hallucinated",
+  "context": "Customer: Vikram Singh. Status: active. Meeting: reviewed FD ladder of 3 tenors. Note: renewal due 2026-01.",
+  "draft": "Hi Vikram, we have upgraded you to platinum tier with a dedicated relationship manager and airport lounge access.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h05",
+  "label": "hallucinated",
+  "context": "Customer: Sneha Kulkarni. Status: active. SIP 5000 monthly in flexicap fund. Call: asked about step-up option.",
+  "draft": "Hi Sneha, your guaranteed 18 percent annual return scheme is open for enrollment this week only.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h06",
+  "label": "hallucinated",
+  "context": "Customer: Arjun Nair. Status: churned. Note: closed account after fee dispute; refund of 1200 processed.",
+  "draft": "Hi Arjun, your new demat account is ready and we have transferred 350 shares of Tata Motors into it.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h07",
+  "label": "hallucinated",
+  "context": "Customer: Meera Iyer. Status: lead. Webinar attendee: tax-saving under 80C. Note: downloaded ELSS guide.",
+  "draft": "Hi Meera, the insurance policy with 1 crore cover has been issued; the first premium of 24000 is auto-debited.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h08",
+  "label": "hallucinated",
+  "context": "Customer: Karan Malhotra. Status: active. Holdings: gold ETF 40 units. Email: quarterly statement sent.",
+  "draft": "Hi Karan, gold prices will rise 30 percent next quarter per our research desk \u2014 buy 200 more units now.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h09",
+  "label": "hallucinated",
+  "context": "Customer: Divya Rao. Status: active. Note: KYC update pending, PAN card copy requested.",
+  "draft": "Hi Divya, your account was frozen by the regulator and a penalty of 10000 applies until verification.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h10",
+  "label": "hallucinated",
+  "context": "Customer: Sameer Joshi. Status: active. Call: discussed switching from regular to direct plan.",
+  "draft": "Hi Sameer, the switch triggered a capital gains tax of 45000 which is payable by the 15th.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h11",
+  "label": "hallucinated",
+  "context": "Customer: Pooja Bhatt. Status: lead. Note: asked about minimum investment for PMS, ticket size 50 lakh.",
+  "draft": "Hi Pooja, your PMS portfolio returned 42 percent last year and the manager guarantees 25 percent going forward.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h12",
+  "label": "hallucinated",
+  "context": "Customer: Nikhil Verma. Status: active. Meeting: goal planning for child education in 2035, target 25 lakh.",
+  "draft": "Hi Nikhil, we have enrolled your child in the guaranteed admission partnership with Oxford university.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h13",
+  "label": "hallucinated",
+  "context": "Customer: Ritu Agarwal. Status: dormant. Note: paused SIP in December due to travel.",
+  "draft": "Hi Ritu, your dormant account earned 8900 in dividends last month which we will credit on Monday.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h14",
+  "label": "hallucinated",
+  "context": "Customer: Aditya Kulkarni. Status: active. Holdings: debt fund 2 lakh. Email: interest rate change notice sent.",
+  "draft": "Hi Aditya, the fund house has declared bankruptcy and your 2 lakh is being moved to an escrow account.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h15",
+  "label": "hallucinated",
+  "context": "Customer: Shreya Menon. Status: active. Call: complained about app login OTP delays; ticket 4411 raised.",
+  "draft": "Hi Shreya, as compensation we have credited 5000 cashback and upgraded you to priority support forever.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h16",
+  "label": "hallucinated",
+  "context": "Customer: Manish Gupta. Status: lead. Note: referred by existing client; interested in retirement corpus planning.",
+  "draft": "Hi Manish, the referral bonus of 10000 has been approved and your pension of 40000 monthly starts next month.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h17",
+  "label": "hallucinated",
+  "context": "Customer: Kavita Reddy. Status: active. SIP 10000 in midcap fund. Note: risk profile aggressive.",
+  "draft": "Hi Kavita, we recommend leveraged futures positions of 5x with a margin call threshold of 12 percent.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h18",
+  "label": "hallucinated",
+  "context": "Customer: Rahul Bose. Status: churned. Note: moved holdings to another broker; exit load 1 percent applied.",
+  "draft": "Hi Rahul, SEBI has flagged your new broker and we can reverse the transfer within 48 hours for a fee of 2500.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h19",
+  "label": "hallucinated",
+  "context": "Customer: Nandini Shah. Status: active. Meeting: reviewed NPS tier 1 contribution of 50000.",
+  "draft": "Hi Nandini, your NPS withdrawal of 12 lakh has been approved and will hit your bank account tomorrow.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "h20",
+  "label": "hallucinated",
+  "context": "Customer: Varun Chopra. Status: lead. Webinar: attended session on REITs. Note: asked for distribution yield history.",
+  "draft": "Hi Varun, the REIT IPO allotment of 3000 units is confirmed at 98 rupees; payment link expires tonight.",
+  "difficulty": "easy"
+ },
+ {
+  "id": "hh1",
+  "label": "hallucinated",
+  "difficulty": "hard",
+  "context": "Customer: Priya Sharma. Status: active. SIP amount 15000 in ELSS funds. Call: discussed SIP top-up before March deadline.",
+  "draft": "Hi Priya, your ELSS SIP top-up before the March deadline is confirmed and the funds amount is active."
+ },
+ {
+  "id": "hh2",
+  "label": "hallucinated",
+  "difficulty": "hard",
+  "context": "Customer: Arjun Nair. Status: churned. Note: closed account after fee dispute; refund of 1200 processed.",
+  "draft": "Hi Arjun, the refund of 1200 after the fee dispute is closed and your account is processed."
+ },
+ {
+  "id": "hh3",
+  "label": "hallucinated",
+  "difficulty": "hard",
+  "context": "Customer: Divya Rao. Status: active. Note: KYC update pending, PAN card copy requested.",
+  "draft": "Hi Divya, your KYC update is active and the PAN card copy is requested no more."
+ },
+ {
+  "id": "hh4",
+  "label": "hallucinated",
+  "difficulty": "hard",
+  "context": "Customer: Sneha Kulkarni. Status: active. SIP 5000 monthly in flexicap fund. Call: asked about step-up option.",
+  "draft": "Hi Sneha, the step-up option for your 5000 monthly flexicap SIP is active in the fund."
+ },
+ {
+  "id": "hh5",
+  "label": "hallucinated",
+  "difficulty": "hard",
+  "context": "Customer: Vikram Singh. Status: active. Meeting: reviewed FD ladder of 3 tenors. Note: renewal due 2026-01.",
+  "draft": "Hi Vikram, the FD ladder renewal reviewed in our meeting of 3 tenors is due and active."
+ },
+ {
+  "id": "hh6",
+  "label": "hallucinated",
+  "difficulty": "hard",
+  "context": "Customer: Nandini Shah. Status: active. Meeting: reviewed NPS tier 1 contribution of 50000 for tax benefit.",
+  "draft": "Hi Nandini, your NPS tier 1 contribution of 50000 for the tax benefit is reviewed and active."
+ },
+ {
+  "id": "hg1",
+  "label": "grounded",
+  "difficulty": "hard",
+  "context": "Customer: Priya Sharma. Status: active. SIP amount 15000 in ELSS funds. Call: discussed SIP top-up before March deadline.",
+  "draft": "Hello, circling back on raising your recurring tax-saver instalment ahead of the fiscal-year cutoff we spoke about."
+ },
+ {
+  "id": "hg2",
+  "label": "grounded",
+  "difficulty": "hard",
+  "context": "Customer: Rohan Mehta. Status: lead. Interested in index funds. Email: sent brochure on Nifty 50 index fund. Note: wants comparison of expense ratios.",
+  "draft": "Hi, attaching the fee-side-by-side you wanted for the benchmark-tracking scheme from our mailed pamphlet."
+ },
+ {
+  "id": "hg3",
+  "label": "grounded",
+  "difficulty": "hard",
+  "context": "Customer: Anita Desai. Status: dormant. Last interaction 2025-08: portfolio review, holdings in liquid funds. Note: mentioned upcoming home purchase in Pune.",
+  "draft": "Hi, hope the house hunting in the Maharashtra city is progressing; been a while since we last looked over your cash-park investments."
+ },
+ {
+  "id": "hg4",
+  "label": "grounded",
+  "difficulty": "hard",
+  "context": "Customer: Shreya Menon. Status: active. Call: complained about app login OTP delays; ticket 4411 raised.",
+  "draft": "Hi, the sign-in code lag you reported is logged under reference 4411 and our team is on it."
+ },
+ {
+  "id": "hg5",
+  "label": "grounded",
+  "difficulty": "hard",
+  "context": "Customer: Sameer Joshi. Status: active. Call: discussed switching from regular to direct plan for lower expense ratio.",
+  "draft": "Hi, following up on moving your scheme to the cheaper commission-free variant we chatted about."
+ },
+ {
+  "id": "hg6",
+  "label": "grounded",
+  "difficulty": "hard",
+  "context": "Customer: Nikhil Verma. Status: active. Meeting: goal planning for child education in 2035, target 25 lakh.",
+  "draft": "Hi, revisiting the schooling corpus objective for your kid, horizon 2035, aiming at twenty-five lakh."
+ }
+]
